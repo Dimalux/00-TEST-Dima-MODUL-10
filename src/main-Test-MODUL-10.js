@@ -1242,9 +1242,36 @@
 // console.log(lalala);     //    ▶ Promise {<pending>}
 
 
-// 2) В нашого класу ПРОМІС коли він приймає як аргумент колбек функцію - ця функція приймає два параметри метод resolve і метод reject :
+// 2) В нашого класу ПРОМІС коли він приймає як аргумент колбек функцію - ця функція приймає ДВА ПАРАМЕТРИ - метод resolve і метод reject. Ці функції існують для того, щоб перевести ПРОМІС у стан ВИКОНАНО (fulfilled) або ПОМИЛКА (rejected) (дивись рядок 451). Наприклад напишемо:
 
 const lalala = new Promise((resolve, reject) => {
+
+const random = Math.random();
+
+setTimeout(() => {
+
+  if (random > 0.5) {    //  1) якщо змінна "random" буде > 0.5, то нехай наш ПРОМІС завершується УСПІШНО - для цього просто викликаємо функцію resolve(). Коли ми викликаємо наш метод resolve() ПРОМІС автоматично перейде в стан fulfilled, ми можемо передати в нього якісь дані, наприклад рядок "Resolve, ОК" які будуть в нашому ПРОМІСУ як результат. А  2) якщо змінна "random" буде НЕ > 0.5, то нехай наш ПРОМІС завершується ПОМИЛКОЮ - для цього просто викликаємо функцію reject() і ПРОМІС автоматично перейде в стан rejected. Коли ми викликаємо наш метод reject(), ми передамо в нього, наприклад, рядок "Oooops".
+resolve("Resolve, ОК");
+  } else {
+    resolve("Oooops");
+  }
+}, 1500)
+
 });
 
 console.log(lalala);       //    ▶ Promise {<pending>}
+
+// РІЗНІ ВАРІАНТИ в консолі :
+
+// ▼ Promise {<pending>}
+//   ▶ [[Prototype]]: Promise
+//     [[PromiseState]]: "fulfilled"
+//     [[PromiseResult]]: "Oooops"
+
+// ▼ Promise {<pending>}
+//   ▶ [[Prototype]]: Promise
+//     [[PromiseState]]: "fulfilled"
+//     [[PromiseResult]]: "Resolve, OK"
+
+
+// (00:40:00)
