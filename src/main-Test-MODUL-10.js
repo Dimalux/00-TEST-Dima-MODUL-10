@@ -1286,13 +1286,13 @@ console.log(lalala);       //    ▶ Promise {<pending>}
 
 // "lalala.then()"   //  для читабельності рядки розносять :
 
-lalala
-     .then((result) => {
-      console.log(result);            //      Resolve, ОК
-     })
-     .catch((result) => {
-      console.log(result);            //      Oooops
-     })
+// lalala
+//      .then((result) => {
+//       console.log(result);            //      Resolve, ОК
+//      })
+//      .catch((result) => {
+//       console.log(result);            //      Oooops
+//      })
 
 
 // Або ВАРІАНТ, коли ".then()" приймає два окремі аргументи-колбеки :
@@ -1302,4 +1302,30 @@ lalala
 //   (error)  => { console.log(error);  }   // Oooops  (викликається при rejected)
 // );
 
-// (00:44:55)
+// (00:49:15)  Метод ".finally()" дозволяє уникнути проблеми дублювання коду, наприклад, ми хочемо вивести додаткове повідомлення "ЗАВЕРШЕНО !!!". Можемо записати так :
+
+// lalala
+//      .then((result) => {
+//       console.log(result);            //      Resolve, ОК
+//       console.log("ЗАВЕРШЕНО !!!");   //      ЗАВЕРШЕНО !!!
+
+//      })
+//      .catch((result) => {
+//       console.log(result);            //      Oooops
+//       console.log("ЗАВЕРШЕНО !!!");   //      ЗАВЕРШЕНО !!!
+//      })
+
+    //  тобто ми ДУБЛЮЄМО код, коли двічі пишимо "console.log("ЗАВЕРШЕНО !!!")" . Для цього використовуємо МЕТОД ".finally()". Метод ".finally()" приймає в себе як аргумент колбек функцію, яка НЕ ПРИЙМАЄ жодних параметрів, тому що метод ".finally()" відпрацює незалежно від того чи успішно завершиться проміс, чи з помилкою.  Тоді пишемо так :
+
+lalala
+     .then((result) => {
+      console.log(result);            //      Resolve, ОК
+        })
+     .catch((result) => {
+      console.log(result);            //      Oooops
+     })
+     .finally(() => {
+      console.log("ЗАВЕРШЕНО !!!");   //      ЗАВЕРШЕНО !!!
+     })
+
+     
