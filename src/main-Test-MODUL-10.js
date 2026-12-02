@@ -1332,12 +1332,12 @@
 
 
 
-const lalala2 = new Promise((resolve, reject) => {
+// const lalala2 = new Promise((resolve, reject) => {
 
-setTimeout(() => {
-resolve(10);
-}, 500)
-});
+// setTimeout(() => {
+// resolve(10);
+// }, 500)
+// });
 
     // lalala2
     //  .then((result) => {
@@ -1356,19 +1356,19 @@ resolve(10);
 
       // Можна ще  виконати  якусь операцію :
 
-  lalala2
-     .then((result) => {
-      return result * 2;
-        })
-        .then(data => {
-      return data + 20;
-        })
-        .then(data => {
-      console.log(data);            //      40
-        })
- .catch((error) => {
-      console.log(error);
-     })
+//   lalala2
+//      .then((result) => {
+//       return result * 2;
+//         })
+//         .then(data => {
+//       return data + 20;
+//         })
+//         .then(data => {
+//       console.log(data);            //      40
+//         })
+//  .catch((error) => {
+//       console.log(error);
+//      })
 
 
 // (00:57:40)
@@ -1385,3 +1385,27 @@ resolve(10);
 // 3) Причина виникнення "Callback hell" - асинхронні операції, які залежать одна від одної. Оскільки ми не знаємо, коли завершиться перша, ми змушені класти другу всередину її колбека (у гілку success).
 
 // 4) Візуальний ефект "Callback hell" — «код росте вправо, утворюючи подобу піраміди». Це класичний опис, оскільки з кожним рівнем вкладеності з'являються нові відступи (табуляції), і код дійсно нагадує піраміду, що лежить на боці.
+
+// ПИТАННЯ №14 з КАХУТУ  (00:58:35) :
+
+const promise = new Promise ((resolve, reject) => {
+resolve(10);   //   тільки УСПІХ
+})
+
+promise
+.then((value) => {
+const promise2 = new Promise((resolve) => {
+resolve(value * 2);
+})
+//  з першого  "then" ми НІЧОГО не повртаємо - НЕ має слово return або НЕ має неявного повернення (5. Модуль 5. Перебираючі методи масивів / Стрілочні функції / Неявне повернення / Запис без фігурних дужок
+// або  00-TEST-Dima-git / modul-5.js / рядок 1070)
+
+// return promise2      // А якщо написати так, то ПОВЕРНЕМО число  20
+})
+.then(data => {
+  console.log(data);        //   undefined  -  тому що з  першого "then" ми НІЧОГО не повртаємо
+})
+
+
+// (01:03:35)
+
