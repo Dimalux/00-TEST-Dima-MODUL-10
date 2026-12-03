@@ -1388,24 +1388,47 @@
 
 // ПИТАННЯ №14 з КАХУТУ  (00:58:35) :
 
-const promise = new Promise ((resolve, reject) => {
-resolve(10);   //   тільки УСПІХ
-})
+// const promise = new Promise ((resolve, reject) => {
+// resolve(10);   //   тільки УСПІХ
+// })
 
-promise
-.then((value) => {
-const promise2 = new Promise((resolve) => {
-resolve(value * 2);
-})
-//  з першого  "then" ми НІЧОГО не повртаємо - НЕ має слово return або НЕ має неявного повернення (5. Модуль 5. Перебираючі методи масивів / Стрілочні функції / Неявне повернення / Запис без фігурних дужок
-// або  00-TEST-Dima-git / modul-5.js / рядок 1070)
+// promise
+// .then((value) => {
+// const promise2 = new Promise((resolve) => {
+// resolve(value * 2);
+// })
+// //  з першого  "then" ми НІЧОГО не повртаємо - НЕ має слово "return" або НЕ має неявного повернення (5. Модуль 5. Перебираючі методи масивів / Стрілочні функції / Неявне повернення / Запис без фігурних дужок
+// // або  00-TEST-Dima-git / modul-5.js / рядок 1070)
 
-// return promise2      // А якщо написати так, то ПОВЕРНЕМО число  20
-})
-.then(data => {
-  console.log(data);        //   undefined  -  тому що з  першого "then" ми НІЧОГО не повртаємо
-})
+// // return promise2      // А якщо написати так, то ПОВЕРНЕМО число  20
+// })
+// .then(data => {
+//   console.log(data);        //   undefined  -  тому що з  першого "then" ми НІЧОГО не повртаємо
+// })
 
 
-// (01:03:35)
+// (01:03:35)     ЗАДАЧА-ПОЯСНЕННЯ. Напишемо такий код :
+
+console.log("step 1");
+
+setTimeout(() => {              //  перший асинхронний код
+  console.log("step 2");
+}, 0);   //   витримка "0"   (насправді 4-16 мсек)
+
+new Promise((resolve) => {      //  другий асинхронний код
+  console.log("step 3");
+
+})
+.then(data => console.log(data))
+
+setTimeout(() => {               //  третій асинхронний код
+  console.log("step 4");
+});       //  те саме що з витримка "0" (насправді 4-16 мсек)
+
+// Код в консолі відпрацює таким чином :
+
+// step 1
+// step 3
+// step 2
+// step 4
 
