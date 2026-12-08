@@ -1622,4 +1622,25 @@ setTimeout(() => {
 // // ...........
 
 
-// (01:40:15)
+// (01:41:15)   ЗАДАЧА (поки БЕЗ ПРОМІСА): напишемо функцію, яка буде виводи в консоль повідомлення в залежності від умов
+
+Функція буде отримувати 3-и вхідних параметри :
+
+const makeOrder = (dish, onSuccess, onError) => {
+  const random = Math.random();
+
+  setTimeout(() => {
+    if(random > 0.5) {
+      onSuccess(`Ваше замовлення ${dish}`);
+      return;
+    } else {
+      onError("Продукти Закінчилися");
+    }
+  }, 1000)
+}
+
+makeOrder(
+  "Пиріжок",
+  (str) => { console.log("onSuccess", str) },
+  (error) => { console.log("onError", error) }
+)
