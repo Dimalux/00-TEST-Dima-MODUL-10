@@ -1631,25 +1631,25 @@
 
 // Знову створимо "random" і запустимо "Timeout".
 
-const makeOrder = (dish, onSuccess, onError) => {
-  const random = Math.random();
-console.log(random);   //  0.3570061792553543 / 0.6860439399877557 / 0.03800140540095398 ......
+// const makeOrder = (dish, onSuccess, onError) => {
+//   const random = Math.random();
+// console.log(random);   //  0.3570061792553543 / 0.6860439399877557 / 0.03800140540095398 ......
 
-  setTimeout(() => {    //  "Timeout" запустить через 1сек (1000мс) функцію {...}
-  if(random > 0.5) {
-      onSuccess(`Ваше замовлення ${dish}`);    //  якщо "random > 0.5" виконай ф-ію "onSuccess" і передай їй рядочок `Ваше замовлення ${dish}`
-      return;  //  після чого припини роботу функції
-    } else {
-      onError("Продукти Закінчилися");
-    }
-  }, 1000)
-}
+//   setTimeout(() => {    //  "Timeout" запустить через 1сек (1000мс) функцію {...}
+//   if(random > 0.5) {
+//       onSuccess(`Ваше замовлення ${dish}`);    //  якщо "random > 0.5" виконай ф-ію "onSuccess" і передай їй рядочок `Ваше замовлення ${dish}`
+//       return;  //  після чого припини роботу функції
+//     } else {
+//       onError("Продукти Закінчилися");
+//     }
+//   }, 1000)
+// }
 
-makeOrder(
-  "Пиріжок",
-  (str) => { console.log("onSuccess", str) },
-  (error) => { console.log("onError", error) }
-)
+// makeOrder(
+//   "Пиріжок",
+//   (str) => { console.log("onSuccess", str) },
+//   (error) => { console.log("onError", error) }
+// )
 
 // при "random > 0.5" в консолі буде :
 // "onSuccess Ваше замовлення Пиріжок"
@@ -1666,6 +1666,31 @@ makeOrder(
 
 const makeOrder = (dish) => {
 
+return new Promise ((resolve, reject) => {     //  функція повинна повернути Promise
 
+const random = Math.random();
 
+  setTimeout(() => {
+  if(random > 0.5) {
+      resolve(`Ваше замовлення ${dish}`);    //  якщо "random > 0.5" викликамо ф-ію "resolve" і передай їй рядочок `Ваше замовлення ${dish}`
+
+    } else {
+      reject("Продукти Закінчилися");
+    }
+  }, 1000)
+})
 }
+
+makeOrder("PIZZA")
+.then((res) => {
+  console.log(res);
+})
+.catch((data) => {
+   console.log(data);
+})
+.finally(() => {
+  console.log("Завітайте ще до нас !");
+})
+
+
+// (01:53:50)   (ще один сценарій цієї ЗАДАЧИ).   
