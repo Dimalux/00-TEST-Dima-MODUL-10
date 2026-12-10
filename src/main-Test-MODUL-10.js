@@ -1664,33 +1664,36 @@
 
 // (01:47:10)   Тепер функція "makeOrder" НЕ буде отримувати колбеки, а тільки рядок "dish" :
 
-const makeOrder = (dish) => {
+// const makeOrder = (dish) => {
 
-return new Promise ((resolve, reject) => {     //  функція повинна повернути Promise
+// return new Promise ((resolve, reject) => {     //  функція повинна повернути Promise
 
-const random = Math.random();
+// const random = Math.random();
 
-  setTimeout(() => {
-  if(random > 0.5) {
-      resolve(`Ваше замовлення ${dish}`);    //  якщо "random > 0.5" викликамо ф-ію "resolve" і передай їй рядочок `Ваше замовлення ${dish}`
+//   setTimeout(() => {
+//   if(random > 0.5) {
+//       resolve(`Ваше замовлення ${dish}`);    //  якщо "random > 0.5" викликамо ф-ію "resolve" і передай їй рядочок `Ваше замовлення ${dish}`
 
-    } else {
-      reject("Продукти Закінчилися");
-    }
-  }, 1000)
-})
-}
+//     } else {
+//       reject("Продукти Закінчилися");
+//     }
+//   }, 1000)
+// })
+// }
 
-makeOrder("PIZZA")
-.then((res) => {
-  console.log(res);
-})
-.catch((data) => {
-   console.log(data);
-})
-.finally(() => {
-  console.log("Завітайте ще до нас !");
-})
+// makeOrder("PIZZA")
+// .then((res) => {
+//   console.log(res);
+// })
+// .catch((data) => {
+//    console.log(data);
+// })
+// .finally(() => {
+//   console.log("Завітайте ще до нас !");
+// })
 
+// // ...........
 
-// (01:53:50)   (ще один сценарій цієї ЗАДАЧИ).   
+// // (01:56:40)   (ще один сценарій цієї ЗАДАЧИ).   СТАТИЧНІ МЕТОДИ промісу : Promise.resolve() і Promise.reject().
+
+// Promise.resolve() і Promise.reject() — це статичні методи для створення промісів, що миттєво успішно виконуються або відхиляються. Вони працюють аналогічно new Promise(), повертають проміс, але мають коротший синтаксис.
