@@ -1730,3 +1730,45 @@
 // Якщо всі проміси виконуються УСПІШНО, повернений проміс перейде у стан fulfilled, а його значенням буде масив результатів виконання кожного промісу.
 
 // Якщо хоча б один із промісів відхиляється, повернений проміс одразу переходить у стан rejected, а його значенням буде ПОМИЛКА.
+
+// ЗАДАЧА :
+
+const startTime = Date.now();   //   повертає поточну дату в мілісекундах
+
+console.log(startTime);    //  1797010192704
+
+// Створимо функцію, яка буде повертати новий ПРОМІС (в середині функцію будем запускати setTimeout ):
+
+const res1 = () => {
+return new Promise((resolve, reject) => {
+setTimeout(() => {
+const currentTime = Date.now();
+const delta = currentTime - startTime;
+resolve({ title: "first", time: delta })            //   викличемо метод resolve (скажемо, що наш проміс завершився УСПІШНО) і запишемo в нього об'єкт
+}, 2000)
+})
+}
+
+// Створимо ще дві таких функції, але з різним часом виконання :
+
+const res2 = () => {
+return new Promise((resolve, reject) => {
+setTimeout(() => {
+const currentTime = Date.now();
+const delta = currentTime - startTime;
+resolve({ title: "second", time: delta })
+}, 1000)
+})
+}
+
+const res3 = () => {
+return new Promise((resolve, reject) => {
+setTimeout(() => {
+const currentTime = Date.now();
+const delta = currentTime - startTime;
+resolve({ title: "third", time: delta })
+}, 4000)
+})
+}
+
+// В нас є три проміси, які виконуються в різний час. АНАЛОГІЯ: уявимо, що в нас є три сервери звідки ми завантажуємо зображення. На сайті зображення відмальовулася би також по різному і працювала б "крутілка" завантаження. Було б краще щоб ми бачили цю "крутілку" доки ми не отримуємо всі наші дані. І після того як ми їх отримуємо, вже відобразити всі зображення.
