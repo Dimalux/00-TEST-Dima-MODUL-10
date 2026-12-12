@@ -16,7 +16,7 @@
 // (02:11:10)   ЗАДАЧА :
 
 // Напиши програмне забезпечення для ігрового автомата.
-// Для вирішення завдання використай готову розмітку HTML та базову
+// Для вирішення завдання використай готову розмітку HTML та базову CSS.
 
 // Після натиснення на кнопку "Start game"
 // в кожному віконці по черзі має з'являтись
@@ -32,5 +32,86 @@
 
 // В поле result виводить повідомлення про статус гри ('Winner' або
 
-// Після повторного натискання на кнопку “Start game”
+// Після повторного натискання на кнопку "Start game"
 // поле має очищаться, а гра починатись з початку.
+
+
+
+
+
+
+// Знаходимо необхідні елементи в DOM
+const startBtn = document.querySelector('.start-btn');
+const items = document.querySelectorAll('.item');
+const resultDisplay = document.querySelector('.result');
+
+// Масив можливих смайликів
+const emojis = ['😀', '😎'];
+
+// Функція для отримання випадкового смайлика
+const getRandomEmoji = () => emojis[Math.floor(Math.random() * emojis.length)];
+
+// Функція, яка створює проміс для одного віконця
+const playRound = (item) => {
+  return new Promise((resolve) => {
+    // Затримка в 1 секунду
+    setTimeout(() => {
+      const emoji = getRandomEmoji();
+      item.textContent = emoji;
+      // Повертаємо смайлик, щоб потім його перевірити
+      resolve(emoji);
+    }, 1000);
+  });
+};
+
+// Головна функція запуску гри
+const startGame = async () => {
+  // 1. Очищаємо попередні результати та віконця
+  resultDisplay.textContent = '';
+  items.forEach((item) => {
+    item.textContent = '';
+  });
+
+  // 2. Створюємо масив промісів (кожен відповідає за своє віконце)
+  // Array.from(items) перетворює NodeList у звичайний масив, щоб працював метод .map
+  const promises = Array.from(items).map((item) => playRound(item));
+
+  // 3. Обробляємо масив за допомогою Promise.allSettled
+  // Цей метод чекає, поки виконаються всі проміси (успішно або з помилкою)
+  const results = await Promise.allSettled(promises);
+
+  // 4. Аналізуємо результати
+  // Витягуємо значення (смайлики) з об'єктів, які повернув allSettled
+  const finalEmojis = results.map((result) => result.value);
+
+  // Перевіряємо, чи всі елементи масиву однакові
+  // Метод every() перевіряє, чи кожен елемент дорівнює першому елементу
+  const isWinner = finalEmojis.every((emoji) => emoji === finalEmojis[0]);
+
+  // 5. Виводимо результат
+  if (isWinner) {
+    resultDisplay.textContent = 'Winner';
+    // За бажанням можна додати стилі, наприклад:
+    // resultDisplay.style.color = 'green';
+  } else {
+    resultDisplay.textContent = 'Loser';
+    // resultDisplay.style.color = 'red';
+  }
+};
+
+// Додаємо обробник події на кнопку
+startBtn.addEventListener('click', startGame);
+
+//..............
+
+// КОРОТКЕ ПОЯСНЕННЯ логіки:
+
+// 1) playRound повертає Promise, який через setTimeout (1000 мс) змінює текст елемента і повертає (resolve) цей смайлик.
+
+// 2) Array.from(items).map(...) створює масив з трьох промісів, які виконуються одночасно (тобто всі три віконця почнуть заповнюватися одночасно, і через секунду всі три покажуть результат).
+
+// 3) await Promise.allSettled(promises) зупиняє виконання функції, доки всі три віконця не заповняться.
+
+// 4) finalEmojis.every(...) — це найелегантніший спосіб перевірити, чи всі три смайлики однакові. Він поверне true, якщо всі вони ідентичні першому.
+
+// 5) Очищення відбувається на самому початку функції startGame, тому при повторному натисканні кнопки все скидається і гра починається заново.
