@@ -463,99 +463,99 @@
 
 // // Код МЕНТОРА :
 
-// const startBtn = document.querySelector("button[data-action-start]");
-// const stopBtn = document.querySelector("button[data-action-stop]");
-// const startBtn2 = document.querySelector("button[data-action-start-2]");     // код для ДРУГОГО ТАЙМЕРА :
-// const stopBtn2 = document.querySelector("button[data-action-stop-2]");       // код для ДРУГОГО ТАЙМЕРА :
+const startBtn = document.querySelector("button[data-action-start]");
+const stopBtn = document.querySelector("button[data-action-stop]");
+const startBtn2 = document.querySelector("button[data-action-start-2]");     // код для ДРУГОГО ТАЙМЕРА :
+const stopBtn2 = document.querySelector("button[data-action-stop-2]");       // код для ДРУГОГО ТАЙМЕРА :
 
 
-// const clockface = document.querySelector(".clockface");
-// const clockface2 = document.querySelector(".clockface2");          // код для ДРУГОГО ТАЙМЕРА :
+const clockface = document.querySelector(".clockface");
+const clockface2 = document.querySelector(".clockface2");          // код для ДРУГОГО ТАЙМЕРА :
 
-// class Timer {
-// constructor({ onTick }) {
-//   this.onTick = onTick;       //   функція "onTick" відповідає за відображення годинника
+class Timer {
+constructor({ onTick }) {
+  this.onTick = onTick;       //   функція "onTick" відповідає за відображення годинника
 
-//   this.isActive = false;      //    за замовчуванням ТАЙМЕР НЕ ЗАПУЩЕНИЙ
+  this.isActive = false;      //    за замовчуванням ТАЙМЕР НЕ ЗАПУЩЕНИЙ
 
-// this.init();
-// this.intervalId = null;
-// }
+this.init();
+this.intervalId = null;
+}
 
-// init() {
-// const time = this.getTimeComponents(0);
-// this.onTick(time);       //   функція "onTick" відповідає за відображення годинника
-// }
+init() {
+const time = this.getTimeComponents(0);
+this.onTick(time);       //   функція "onTick" відповідає за відображення годинника
+}
 
-//   start() {
-// if(this.isActive) {      //  перевірка - "ЧИ ЗАПУЩЕНИЙ зараз ТАЙМЕР, ЧИ НІ"
-// return;
-// }
+  start() {
+if(this.isActive) {      //  перевірка - "ЧИ ЗАПУЩЕНИЙ зараз ТАЙМЕР, ЧИ НІ"
+return;
+}
 
-// const startTime = Date.now();      //  отримуємо час коли ми натиснулу на кнопку "Start"
-// this.isActive = true;
+const startTime = Date.now();      //  отримуємо час коли ми натиснулу на кнопку "Start"
+this.isActive = true;
 
-// this.intervalId = setInterval(() => {
-// const currentTime = Date.now();
-// const deltaTime = currentTime - startTime;
-// const time = this.getTimeComponents(deltaTime);
-// console.log(time);
+this.intervalId = setInterval(() => {
+const currentTime = Date.now();
+const deltaTime = currentTime - startTime;
+const time = this.getTimeComponents(deltaTime);
+console.log(time);
 
-// this.onTick(time);      //   кожну секунду перемальовуємо наш таймер
+this.onTick(time);      //   кожну секунду перемальовуємо наш таймер
 
-// }, 1000)
-//  }
+}, 1000)
+ }
 
-//  stop() {
-//   clearInterval(this.intervalId);
-//   this.init();
-//   this.isActive = false;
-//  }
+ stop() {
+  clearInterval(this.intervalId);
+  this.init();
+  this.isActive = false;
+ }
 
-// getTimeComponents(time) {       //  (див. рядок 47) (02:01:15)  метод "getTimeComponents()" підраховує скільки в "deltaTime" секунд, хвилин, годин :
+getTimeComponents(time) {       //  (див. рядок 47) (02:01:15)  метод "getTimeComponents()" підраховує скільки в "deltaTime" секунд, хвилин, годин :
 
-// const secs = this.pad(Math.floor((time / 1000) % 60));
-// const minutes = this.pad(Math.floor((time / 1000 / 60) % 60));
-// const hours = this.pad(Math.floor((time / 1000 / 60 / 60) % 24));
+const secs = this.pad(Math.floor((time / 1000) % 60));
+const minutes = this.pad(Math.floor((time / 1000 / 60) % 60));
+const hours = this.pad(Math.floor((time / 1000 / 60 / 60) % 24));
 
-// return { hours, minutes, secs };
-// }
+return { hours, minutes, secs };
+}
 
-// pad(value)  {
-//   return String(value).padStart(2, "0");
-// }
-
-
-// }
-
-// const timer = new Timer({
-//   onTick: update
-// });
-
-// startBtn.addEventListener("click", timer.start.bind(timer));
-// stopBtn.addEventListener("click", timer.stop.bind(timer));
+pad(value)  {
+  return String(value).padStart(2, "0");
+}
 
 
-// // (02:14:00)  Тепер траба ВІДОБРАЗИТИ НА СТОРИНЦІ наші "часи, хвилини, секунди". Створимо функцію яка буде записувати якісь дані на основі об'єкта {0 часов, 0 мінут, 12 секунд} (див. рядок 177) в текст "<p class="clockface"></p>" на сторінці (ми його вже отримали "const clockface = document.querySelector(".clockface")"). Далі цю функцію передавати під час створення екземпляра класу "timer". Тоді у кожного екземпляра ця функція може бути своя.
+}
 
-// // Створюємо функцію "update" яка буде приймати рядок "0 часов, 0 мінут, 12 секунд" (див. рядок 177):
-// function update({hours, minutes, secs}) {
-// clockface.innerHTML = `${hours}:${minutes}:${secs}`;
-// }
+const timer = new Timer({
+  onTick: update
+});
+
+startBtn.addEventListener("click", timer.start.bind(timer));
+stopBtn.addEventListener("click", timer.stop.bind(timer));
 
 
-// // код для ДРУГОГО ТАЙМЕРА :
+// (02:14:00)  Тепер траба ВІДОБРАЗИТИ НА СТОРИНЦІ наші "часи, хвилини, секунди". Створимо функцію яка буде записувати якісь дані на основі об'єкта {0 часов, 0 мінут, 12 секунд} (див. рядок 177) в текст "<p class="clockface"></p>" на сторінці (ми його вже отримали "const clockface = document.querySelector(".clockface")"). Далі цю функцію передавати під час створення екземпляра класу "timer". Тоді у кожного екземпляра ця функція може бути своя.
 
-// function update2({hours, minutes, secs}) {
-// clockface2.innerHTML = `${hours}:${minutes}:${secs}`;
-// }
+// Створюємо функцію "update" яка буде приймати рядок "0 часов, 0 мінут, 12 секунд" (див. рядок 177):
+function update({hours, minutes, secs}) {
+clockface.innerHTML = `${hours}:${minutes}:${secs}`;
+}
 
-// const timer2 = new Timer({
-//   onTick: update2
-// });
 
-// startBtn2.addEventListener("click", timer2.start.bind(timer2));
-// stopBtn2.addEventListener("click", timer2.stop.bind(timer2));
+// код для ДРУГОГО ТАЙМЕРА :
+
+function update2({hours, minutes, secs}) {
+clockface2.innerHTML = `${hours}:${minutes}:${secs}`;
+}
+
+const timer2 = new Timer({
+  onTick: update2
+});
+
+startBtn2.addEventListener("click", timer2.start.bind(timer2));
+stopBtn2.addEventListener("click", timer2.stop.bind(timer2));
 
 
 
