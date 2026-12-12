@@ -147,4 +147,24 @@
 // Після повторного натискання на кнопку "Start game"
 // поле має очищаться, а гра починатись з початку.
 
+//........................
+
+// 1) ОТРИМУЄМО елементи :
+
+const startBtn = document.querySelector(".start-btn");
+
+// Отримуємо поле куди будемо відображати результат :
+const result = document.querySelector(".result");
+const result1 = document.querySelectorAll
+
+// В нас є 3-и віконця. Їх можна отримати за допомогою селектора "querySelectorAll" :
+const item = document.querySelectorAll(".item");
+console.log(item);
+
+// Але (понапрягаємось трохи для себе) отримуєм контейнер :
+const container = document.querySelector(".container");
+
+//........................
+
+// 2) Далі виконуємо завдання "Після натиснення на кнопку "Start game" в кожному віконці по черзі має з'являтись смайлик з затримкою в 1 секунду ( '😀' або '😎' )"
 
