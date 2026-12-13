@@ -194,10 +194,21 @@ function handleClick() {
 
 const promises = [...container.children].map(() => {
 
-})
-console.log(promises);
+return new Promise((resolve, reject) => {
+const random = Math.random();
 
+if(random > 0.5) {
+      resolve(`😀`);
+    } else {
+      reject(`😎`)
 }
+})
+
+})
+
+console.log(promises);    //   Після .map() ми отримуємо справжній масив промісів, який можна передати в Promise.all(), Promise.allSettled() тощо.
+}
+
 
 //..............
 // ПРИМІТКА :  container.children — це властивість DOM-елемента, яка повертає живу HTMLCollection усіх дочірніх елементів (тільки елементів, не текстових вузлів).
@@ -219,9 +230,12 @@ console.log(promises);
 
 
 
-// Після .map() ви отримуєте справжній масив промісів, який можна передати в Promise.all(), Promise.allSettled() тощо.
 
-// Тобто ваш ланцюжок думок правильний: псевдомасив → справжній масив → map → масив промісів → Promise.all.
+//........................
+
+// 3) (02:20:50)  Далі виконуємо завдання - "Після натиснення на кнопку "Start game" в кожному віконці по черзі має з'являтись смайлик з затримкою в 1 секунду ( '😀' або '😎' )" :
+
+
 
 
 
