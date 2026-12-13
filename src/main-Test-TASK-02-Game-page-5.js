@@ -157,11 +157,13 @@ const startBtn = document.querySelector(".start-btn");
 const result = document.querySelector(".result");
 const result1 = document.querySelectorAll
 
-// В нас є 3-и віконця. Їх можна отримати за допомогою селектора "querySelectorAll" :
-const item = document.querySelectorAll(".item");
-console.log(item);
+// В нас є 3-и віконця. Їх можна отримати 2-ма способами :
 
-// Але (понапрягаємось трохи для себе) отримуєм контейнер :
+// 1-й СПОСІБ : за допомогою селектора "querySelectorAll" :
+// const item = document.querySelectorAll(".item");
+// console.log(item);
+
+// 2-й СПОСІБ : (понапрягаємось трохи для себе) отримуєм КОНТЕЙНЕР :
 const container = document.querySelector(".container");
 
 //........................
@@ -174,7 +176,26 @@ startBtn.addEventListener("click", handleClick);
 function handleClick() {
 // Скільки потрібно промісів - стільки дочірних елементів в "container". Щоб взнати скільки вікон в "container" треба  container.children :
 
-// (02:17:00)
+// const promises = container.children;    //  це масив children, а треба масив з іншим наповненням (промісами), для цього використовуваємо метод "map", але "container.children" в нас ПСЕВДОМАСИВ, це НЕ справжній масив (це HTMLCollection) і метод "map" видасть помилку "TypeError: ...map is not a function", тому спочатку треба псевдомасив перетворити в масив. Кілька способів перетворення :
+
+// 1. Spread-оператор (...) — найсучасніший і найкоротший:
+// const promises = [...container.children].map()
+
+// 2. Array.from() — явний і читабельний:
+// const promises = Array.from(container.children).map()
+
+// 3. Array.prototype.map.call() — без проміжного масиву (рідше використовується):
+// const promises = Array.prototype.map.call()
+
+// 4. Старий хак через slice:
+// const promises = Array.prototype.slice.call(container.children).map()
+
+// Використаємо 1-й спосіб Spread-оператор :
+
+const promises = [...container.children].map(() => {
+
+})
+console.log(promises);
 
 }
 
@@ -196,3 +217,12 @@ function handleClick() {
 // 6) Не масив — це HTMLCollection, тому методи масиву (forEach, map) напряму не працюють. Можна перетворити: [...container.children] або Array.from(container.children).
 //..............
 
+
+
+// Після .map() ви отримуєте справжній масив промісів, який можна передати в Promise.all(), Promise.allSettled() тощо.
+
+// Тобто ваш ланцюжок думок правильний: псевдомасив → справжній масив → map → масив промісів → Promise.all.
+
+
+
+// (02:17:00)
