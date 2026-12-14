@@ -136,7 +136,7 @@
 
 // Під час обробки кожного віконця створи масив з Promis-ами
 // в якому кожен з них буде відповідати за своє віконце,
-// після чого оброби даний масив за допомогою методу Promise.allSettled
+// після чого оброби даний масив за допомогою методу Promise.allSettled.
 
 // Після того як всі віконця були заповнені потрібно
 // щоб скрипт автоматично визначав чи гравець переміг, чи ні.
@@ -151,69 +151,69 @@
 
 // 1) ВИКОНУЄМО ЗАВДАННЯ - ОТРИМУЄМО елементи :
 
-const startBtn = document.querySelector(".start-btn");
+// const startBtn = document.querySelector(".start-btn");
 
-// Отримуємо поле куди будемо відображати результат :
-const result = document.querySelector(".result");
-const result1 = document.querySelectorAll
+// // Отримуємо поле куди будемо відображати результат :
+// const result = document.querySelector(".result");
+// const result1 = document.querySelectorAll
 
-// В нас є 3-и віконця. Їх можна отримати 2-ма способами :
+// // В нас є 3-и віконця. Їх можна отримати 2-ма способами :
 
-// 1-й СПОСІБ : за допомогою селектора "querySelectorAll" :
-// const item = document.querySelectorAll(".item");
-// console.log(item);
+// // 1-й СПОСІБ : за допомогою селектора "querySelectorAll" :
+// // const item = document.querySelectorAll(".item");
+// // console.log(item);
 
-// 2-й СПОСІБ : (понапрягаємось трохи для себе) отримуєм КОНТЕЙНЕР :
-const container = document.querySelector(".container");
-
-
-//........................
+// // 2-й СПОСІБ : (понапрягаємось трохи для себе) отримуєм КОНТЕЙНЕР :
+// const container = document.querySelector(".container");
 
 
-// 2) (02:14:20)  Далі ВИКОНУЄМО ЗАВДАННЯ - "Після натиснення на кнопку "Start game" в кожному віконці по черзі має з'являтись смайлик з затримкою в 1 секунду ( '🤩' або '🥺' )" :
-
-startBtn.addEventListener("click", handleClick);
-
-// Що функція має робити - "Під час обробки кожного віконця створи масив з Promis-ами в якому кожен з них буде відповідати за своє віконце", тобто скільки в нас віконець, стільки має бути промісів :
-function handleClick() {
-// Скільки потрібно промісів - стільки дочірних елементів в "container". Щоб взнати скільки вікон в "container" треба  container.children :
-
-// const promises = container.children;    //  це масив children, а треба масив з іншим наповненням (промісами), для цього використовуваємо метод "map", але "container.children" в нас ПСЕВДОМАСИВ, це НЕ справжній масив (це HTMLCollection) і метод "map" видасть помилку "TypeError: ...map is not a function", тому спочатку треба псевдомасив перетворити в масив. Кілька способів перетворення :
-
-// 1. Spread-оператор (...) — найсучасніший і найкоротший:
-// const promises = [...container.chin]ldre.map()
-
-// 2. Array.from() — явний і читабельний:
-// const promises = Array.from(container.children).map()
-
-// 3. Array.prototype.map.call() — без проміжного масиву (рідше використовується):
-// const promises = Array.prototype.map.call()
-
-// 4. Старий хак через slice:
-// const promises = Array.prototype.slice.call(container.children).map()
-
-// Використаємо 1-й спосіб Spread-оператор :
-
-// Коли це spread (розгортання). Ми розгортаємо HTMLCollection (ПСЕВДОМАСИВ) на окремі елементи (... розгортає ітерований об'єкт (масив, рядок, HTMLCollection, Set...) у окремі елементи) а поскільки ми написали [...container.chin] - то всі вилучені з ПСЕВДОМАСИВУ елементи відразу попадають в новий МАСИВ. У літералі масиву: [...arr] → елементи розгортаються в новий масив :
+// //........................
 
 
-const promises = [...container.children].map(() => {
+// // 2) (02:14:20)  Далі ВИКОНУЄМО ЗАВДАННЯ - "Після натиснення на кнопку "Start game" в кожному віконці по черзі має з'являтись смайлик з затримкою в 1 секунду ( '🤩' або '🥺' )" :
 
-  //  наша функція повинна повертати Promise :
-return new Promise((resolve, reject) => {
-const random = Math.random();
+// startBtn.addEventListener("click", handleClick);
 
-if(random > 0.5) {
-      resolve(`🤩`);
-    } else {
-      reject(`🥺`);
-}
-})
+// // Що функція має робити - "Під час обробки кожного віконця створи масив з Promis-ами в якому кожен з них буде відповідати за своє віконце", тобто скільки в нас віконець, стільки має бути промісів :
+// function handleClick() {
+// // Скільки потрібно промісів - стільки дочірних елементів в "container". Щоб взнати скільки вікон в "container" треба  container.children :
 
-})
+// // const promises = container.children;    //  це масив children, а треба масив з іншим наповненням (промісами), для цього використовуваємо метод "map", але "container.children" в нас ПСЕВДОМАСИВ, це НЕ справжній масив (це HTMLCollection) і метод "map" видасть помилку "TypeError: ...map is not a function", тому спочатку треба псевдомасив перетворити в масив. Кілька способів перетворення :
 
-console.log(promises);    //   Після .map() ми отримуємо справжній масив промісів, який можна передати в Promise.all(), Promise.allSettled() тощо.
-}
+// // 1. Spread-оператор (...) — найсучасніший і найкоротший:
+// // const promises = [...container.chin]ldre.map()
+
+// // 2. Array.from() — явний і читабельний:
+// // const promises = Array.from(container.children).map()
+
+// // 3. Array.prototype.map.call() — без проміжного масиву (рідше використовується):
+// // const promises = Array.prototype.map.call()
+
+// // 4. Старий хак через slice:
+// // const promises = Array.prototype.slice.call(container.children).map()
+
+// // Використаємо 1-й спосіб Spread-оператор :
+
+// // Коли це spread (розгортання). Ми розгортаємо HTMLCollection (ПСЕВДОМАСИВ) на окремі елементи (... розгортає ітерований об'єкт (масив, рядок, HTMLCollection, Set...) у окремі елементи) а поскільки ми написали [...container.chin] - то всі вилучені з ПСЕВДОМАСИВУ елементи відразу попадають в новий МАСИВ. У літералі масиву: [...arr] → елементи розгортаються в новий масив :
+
+
+// const promises = [...container.children].map(() => {
+
+//   //  наша функція повинна повертати Promise :
+// return new Promise((resolve, reject) => {
+// const random = Math.random();
+
+// if(random > 0.5) {
+//       resolve(`🤩`);
+//     } else {
+//       reject(`🥺`);
+// }
+// })
+
+// })
+
+// console.log(promises);    //   Після .map() ми отримуємо справжній масив промісів, який можна передати в Promise.all(), Promise.allSettled() тощо.
+// }
 
 
 //..............
@@ -243,6 +243,68 @@ console.log(promises);    //   Після .map() ми отримуємо спр�
 // Метод Promise.all() дозволяє одночасно обробити кілька промісів та отримати їхні результати. Він приймає масив промісів як вхідні дані, чекає їх виконання та повертає один проміс.
 // - Якщо всі проміси виконуються УСПІЩНО, повернений проміс перейде у стан fulfilled, а його значенням буде МАСИВ РЕЗУЛЬТАТІВ виконання кожного промісу.
 // - АЛЕ якщо хоча б ОДИН із промісів ВІДХИЛЯЄТЬСЯ, повернений проміс одразу переходить у стан rejected, а його значенням буде помилка.
+
+//...........
+
+// Метод Promise.allSettled() нам ПІДХОДИТЬ !!!
+
+// Метод "allSettled" дослівно перекладається з англійської як «усі врегульовані» або «усі завершені».
+// У контексті програмування це означає, що метод чекає, поки усі передані проміси остаточно визначаться зі своїм станом — тобто або успішно виконаються (fulfilled), або завершаться з помилкою (rejected).
+
+// Метод Promise.allSettled() також дозволяє одночасно обробити кілька промісів та отримати їхні результати. Він приймає масив промісів як вхідні дані, чекає їх виконання та повертає один проміс.
+
+// Відмінність від Promise.all полягає в тому, що метод Promise.allSettled() чекає виконання всіх промісів незалежно від того, чи були деякі або навіть всі проміси відхилені.
+
+// ПОВЕРНУТИЙ ПРОМІС ніколи не буде відхилений, він ЗАВЖДИ УСПІШНО  ВИКОНУЄТЬСЯ (стан fulfilled). Додавання методу catch навіть не має сенсу, оскільки він ніколи не виконається.
+
+// ЗНАЧЕННЯМ повернутого промісу буде МАСИВ ОБ'ЄКТІВ з результатами виконання кожного промісу :
+
+// [
+//   { status: "fulfilled", value: 1},
+//   { status: "rejected",  value: 2},
+//   { status: "fulfilled", value: 3}
+// ]
+
+// status — властивість, яка зберігає статус, з яким виконався проміс, це рядок "fulfilled" або "rejected".
+// value — властивість, в якій зберігається значення, з яким виконався або був відхилений проміс.
+
+
+
+
+
+const startBtn = document.querySelector(".start-btn");
+const result = document.querySelector(".result");
+const container = document.querySelector(".container");
+
+startBtn.addEventListener("click", handleClick);
+
+function handleClick() {
+
+const promises = [...container.children].map(() => {
+
+return new Promise((resolve, reject) => {
+const random = Math.random();
+
+if(random > 0.5) {
+      resolve(`🤩`);
+    } else {
+      reject(`🥺`);
+}
+})
+
+})
+
+// Метод Promise.allSettled() :
+
+Promise.allSettled(promises)
+.then(data => {
+console.log(data);         //    [ {status: 'rejected', reason: '🥺'}
+                           //      {status: 'fulfilled', value: '🤩'}
+                           //      {status: 'rejected', reason: '🥺'} ]
+})
+
+}
+
 
 
 
