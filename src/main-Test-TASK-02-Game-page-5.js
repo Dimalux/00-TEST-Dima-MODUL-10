@@ -268,8 +268,65 @@
 // status — властивість, яка зберігає статус, з яким виконався проміс, це рядок "fulfilled" або "rejected".
 // value — властивість, в якій зберігається значення, з яким виконався або був відхилений проміс.
 
+// const startBtn = document.querySelector(".start-btn");
+// const result = document.querySelector(".result");
+// const container = document.querySelector(".container");
+
+// startBtn.addEventListener("click", handleClick);
+
+// function handleClick() {
+
+// const promises = [...container.children].map(() => {
+
+// return new Promise((resolve, reject) => {
+// const random = Math.random();
+
+// if(random > 0.5) {
+//       resolve(`🤩`);
+//     } else {
+//       reject(`🥺`);
+// }
+// })
+
+// })
+
+// // Метод Promise.allSettled() :
+
+// Promise.allSettled(promises)
+// .then(data => {
+// console.log(data);         //    [ {status: 'rejected', reason: '🥺'}
+//                            //      {status: 'fulfilled', value: '🤩'}
+//                            //      {status: 'rejected', reason: '🥺'} ]
+
+// //                            В нас є масив, значить його треба перебрати. Для цього використаємо метод forEach (5. Модуль 5. Перебираючі методи масивів / Колбек-функції / Метод forEach(callback)).
+// // Метод forEach(callback) — це метод перебирання масиву, який використовується для заміни циклів for і for...of в роботі з колекцією :
+// // array.forEach(function callback(element, index, array) {
+// //   // Тіло колбек-функції
+// // });
+// // Поелементно перебирає масив array
+// // Викликає колбек-функцію для кожного елемента масиву
+// // Повертає undefined, навіть якщо явно задати вираз після return
+
+// // Колбек-функція методу forEach() завжди отримує такі параметри: значення поточного елемента масиву element, його індекс index і власне посилання на вихідний масив array. Зверни увагу, що імена параметрів довільні, але дуже важлива їх послідовність(!). Також не всі параметри обов'язково оголошувати. Якщо тобі потрібен тільки перший параметр element (це найчастіший випадок), то наступні параметри index та array можна не оголошувати.
+
+// data.forEach((item, index) => {
+// console.log(item);
+
+//   // Хоча в нас "container.children" - псевдомасив, але за індексом ми можемо звернутись і записати в контейнер або значення властивості "value", або значення властивості "reason" :
+// container.children[index].textContent = item.value || item.reason;
+// })
+// })
+// }
 
 
+//........................
+
+
+// 4) (02:27:10)  В нас є масив з промісвми і стільки ж віконець. Далі ВИКОНУЄМО ЗАВДАННЯ. Зараз смайлики у віконцях з'являються одночасно, а нам треба, щоб вони "в кожному віконці з'являтись по черзі з затримкою в 1 секунду". Для цього використаємо метод setTimeout() (10. Модуль 10. Асинхронний JavaScript і проміси / Асинхронність / Тайм-аут) :
+
+// setTimeout(() => {
+// container.children[index].textContent = item.value || item.reason;
+// }, 1000)    //  кажемо, щоб через 1 сек відмалюватив контейнер його дітей :
 
 
 const startBtn = document.querySelector(".start-btn");
@@ -291,18 +348,25 @@ if(random > 0.5) {
       reject(`🥺`);
 }
 })
-
 })
-
-// Метод Promise.allSettled() :
 
 Promise.allSettled(promises)
 .then(data => {
-console.log(data);         //    [ {status: 'rejected', reason: '🥺'}
-                           //      {status: 'fulfilled', value: '🤩'}
-                           //      {status: 'rejected', reason: '🥺'} ]
-})
 
+// data.forEach((item, index) => {
+// setTimeout(() => {
+// container.children[index].textContent = item.value || item.reason;
+// }, 1000)  //  в нас всі три смайлики з'являються через 1 сек, але ОДНОЧАСНО
+
+// Зробимо затримку за індексом "index * 1000" :
+
+data.forEach((item, index) => {
+setTimeout(() => {
+container.children[index].textContent = item.value || item.reason;
+}, index * 1000)   //  або щоб перший смайлік з'являвся неОДРАЗУ а через 1 сек :  "(index + 1) * 1000"
+
+})
+})
 }
 
 
@@ -310,4 +374,4 @@ console.log(data);         //    [ {status: 'rejected', reason: '🥺'}
 
 
 
-// (02:20:50)
+// (02:29:10)
