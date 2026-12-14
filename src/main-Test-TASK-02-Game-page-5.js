@@ -179,7 +179,7 @@ function handleClick() {
 // const promises = container.children;    //  це масив children, а треба масив з іншим наповненням (промісами), для цього використовуваємо метод "map", але "container.children" в нас ПСЕВДОМАСИВ, це НЕ справжній масив (це HTMLCollection) і метод "map" видасть помилку "TypeError: ...map is not a function", тому спочатку треба псевдомасив перетворити в масив. Кілька способів перетворення :
 
 // 1. Spread-оператор (...) — найсучасніший і найкоротший:
-// const promises = [...container.children].map()
+// const promises = [...container.chin]ldre.map()
 
 // 2. Array.from() — явний і читабельний:
 // const promises = Array.from(container.children).map()
@@ -191,6 +191,9 @@ function handleClick() {
 // const promises = Array.prototype.slice.call(container.children).map()
 
 // Використаємо 1-й спосіб Spread-оператор :
+
+// Коли це spread (розгортання). Ми розгортаємо HTMLCollection (ПСЕВДОМАСИВ) на окремі елементи (... розгортає ітерований об'єкт (масив, рядок, HTMLCollection, Set...) у окремі елементи) а поскільки ми написали [...container.chin] - то всі вилучені з ПСЕВДОМАСИВУ елементи відразу попадають в новий МАСИВ. У літералі масиву: [...arr] → елементи розгортаються в новий масив :
+
 
 const promises = [...container.children].map(() => {
 
@@ -211,7 +214,7 @@ console.log(promises);    //   Після .map() ми отримуємо спр�
 
 
 //..............
-// ПРИМІТКА :  container.children — це властивість DOM-елемента, яка повертає живу HTMLCollection усіх дочірніх елементів (тільки елементів, не текстових вузлів).
+// ПРИМІТКА :  container.children — це властивість DOM-елемента, яка повертає живу HTMLCollection (ПСЕВДОМАСИВ) усіх дочірніх елементів (тільки елементів, не текстових вузлів).
 
 // Що це означає практично:
 
