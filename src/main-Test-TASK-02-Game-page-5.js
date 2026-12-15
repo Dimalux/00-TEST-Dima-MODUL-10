@@ -562,7 +562,7 @@ container.children[index].textContent = item.value || item.reason;
 if(index === data.length - 1) {
   result.textContent = isWinner ? "Winner" : "Loser";
 // ...............
-startBtn.disabled = false;    //    знову робимо кнопку "Start game" АКТИВНОЮ
+startBtn.disabled = false;    //   коли відобразили результат у віконцях знову робимо кнопку "Start game" АКТИВНОЮ
 // ...............
 
 }
@@ -572,3 +572,11 @@ startBtn.disabled = false;    //    знову робимо кнопку "Start 
 
 })
 }
+
+// ...............
+
+// (02:40:00)  ОБЗОР написаного кода
+
+// ...............
+
+// (02:46:00)  ЗАДАЧКА з ДОМАШКИ
