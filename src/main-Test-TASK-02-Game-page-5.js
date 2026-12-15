@@ -373,8 +373,56 @@
 //...................
 
 
-// (02:29:10)  Але смайлики при повторному натискані на кнопку "Start game" НЕ зникають і нова партія смайликів пишеться поверху старих.
+// 5) (02:29:10)  Далі ВИКОНУЄМО ЗАВДАННЯ - "Після повторного натискання на кнопку "Start game" поле має очищаться, а гра починатись з початку".
+
+// Але в нас смайлики при повторному натискані на кнопку "Start game" НЕ зникають і нова партія смайликів пишеться поверху старих.
 // Треба зробити, щоб при повторному натискані на кнопку "Start game" вікна спочатку очищались, а потім заново заповнювались смайликами. Тому спочатку записуємо порожній рядок (container.children[index].textContent = "") :
+
+// const startBtn = document.querySelector(".start-btn");
+// const result = document.querySelector(".result");
+// const container = document.querySelector(".container");
+
+// startBtn.addEventListener("click", handleClick);
+
+// function handleClick() {
+
+// const promises = [...container.children].map(() => {
+
+// return new Promise((resolve, reject) => {
+// const random = Math.random();
+
+// if(random > 0.5) {
+//       resolve(`🤩`);
+//     } else {
+//       reject(`🥺`);
+// }
+// })
+// })
+
+// Promise.allSettled(promises)
+// .then(data => {
+
+// data.forEach((item, index) => {
+
+// container.children[index].textContent = "";
+
+// setTimeout(() => {
+// container.children[index].textContent = item.value || item.reason;
+// }, (index + 1) * 1000)
+
+// })
+// })
+// }
+
+
+
+//...................
+
+
+// 6) (02:30:40)  Далі ВИКОНУЄМО ЗАВДАННЯ - "Після того як всі віконця були заповнені потрібно щоб скрипт автоматично визначав чи гравець переміг, чи ні.  Якщо в кожному віконці однаковий смайлик це означає що користувач ПЕРЕМІГ. В поле result виводить повідомлення про статус гри ('Winner' або 'Loser')"
+
+// МІЙ ВАРІАНТ :
+
 
 const startBtn = document.querySelector(".start-btn");
 const result = document.querySelector(".result");
@@ -400,7 +448,6 @@ if(random > 0.5) {
 Promise.allSettled(promises)
 .then(data => {
 
-
 data.forEach((item, index) => {
 
 container.children[index].textContent = "";
@@ -410,10 +457,24 @@ container.children[index].textContent = item.value || item.reason;
 }, (index + 1) * 1000)
 
 })
+
+
+// МІЙ ВАРІАНТ :
+//................
+
+const res = data.every(element => element.status  === 'fulfilled') || data.every(element => element.status  === 'rejected');
+console.log(res);
+
+setTimeout(() =>{
+  if(res) {
+    result.textContent = "Winner";
+  } else {result.textContent = "Loser";}
+}, 3500)
+
+result.textContent = "";
+
+//...............
+
 })
 }
 
-//...................
-
-
-// (02:30:40)
