@@ -421,8 +421,8 @@
 
 // 6) (02:30:40)  Далі ВИКОНУЄМО ЗАВДАННЯ - "Після того як всі віконця були заповнені потрібно щоб скрипт автоматично визначав чи гравець переміг, чи ні.  Якщо в кожному віконці однаковий смайлик це означає що користувач ПЕРЕМІГ. В поле result виводить повідомлення про статус гри ('Winner' або 'Loser')"
 
-// МІЙ ВАРІАНТ :
 
+// ВАРІАНТ МЕНТОРА :
 
 const startBtn = document.querySelector(".start-btn");
 const result = document.querySelector(".result");
@@ -431,6 +431,12 @@ const container = document.querySelector(".container");
 startBtn.addEventListener("click", handleClick);
 
 function handleClick() {
+
+
+// ВАРІАНТ МЕНТОРА  (ОЧИЩЕННЯ результату при повторному натискані на кнопку "Start game") :
+// ...............
+  result.innerHTML = "";
+// ...............
 
 const promises = [...container.children].map(() => {
 
@@ -452,29 +458,50 @@ data.forEach((item, index) => {
 
 container.children[index].textContent = "";
 
+// ВАРІАНТ МЕНТОРА :
+//................
+const isWinner =
+                 data.every((item) => item.status  === 'fulfilled') ||
+                 data.every(item => item.status  === 'rejected');
+//................
+
+
 setTimeout(() => {
 container.children[index].textContent = item.value || item.reason;
-}, (index + 1) * 1000)
 
+// ВАРІАНТ МЕНТОРА  (вивід результату після останнього смайлику) :
+// ...............
+if(index === data.length - 1) {
+  result.textContent = isWinner ? "Winner" : "Loser";
+}
+//................
+
+}, 1000 * (index + 1))
 })
 
 
-// МІЙ ВАРІАНТ :
-//................
+// // МІЙ ВАРІАНТ :
+// //................
 
-const res = data.every(element => element.status  === 'fulfilled') || data.every(element => element.status  === 'rejected');
-console.log(res);
+// const res = data.every(element => element.status  === 'fulfilled') || data.every(element => element.status  === 'rejected');
+// console.log(res);
 
-setTimeout(() =>{
-  if(res) {
-    result.textContent = "Winner";
-  } else {result.textContent = "Loser";}
-}, 3500)
+// setTimeout(() =>{
+//   if(res) {
+//     result.textContent = "Winner";
+//   } else {result.textContent = "Loser";}
+// }, 3500)
 
-result.textContent = "";
+// result.textContent = "";
 
-//...............
+// //...............
 
 })
 }
+
+
+//...................
+
+
+// 7) (02:37:35)  Далі ВИКОНУЄМО ЗАВДАННЯ -
 
