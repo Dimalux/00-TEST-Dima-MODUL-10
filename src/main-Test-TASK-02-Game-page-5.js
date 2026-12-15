@@ -329,6 +329,53 @@
 // }, 1000)    //  кажемо, щоб через 1 сек відмалюватив контейнер його дітей :
 
 
+// const startBtn = document.querySelector(".start-btn");
+// const result = document.querySelector(".result");
+// const container = document.querySelector(".container");
+
+// startBtn.addEventListener("click", handleClick);
+
+// function handleClick() {
+
+// const promises = [...container.children].map(() => {
+
+// return new Promise((resolve, reject) => {
+// const random = Math.random();
+
+// if(random > 0.5) {
+//       resolve(`🤩`);
+//     } else {
+//       reject(`🥺`);
+// }
+// })
+// })
+
+// Promise.allSettled(promises)
+// .then(data => {
+
+// // data.forEach((item, index) => {
+// // setTimeout(() => {
+// // container.children[index].textContent = item.value || item.reason;
+// // }, 1000)  //  в нас всі три смайлики з'являються через 1 сек, але ОДНОЧАСНО
+
+// // Зробимо затримку за індексом "index * 1000" :
+
+// data.forEach((item, index) => {
+// setTimeout(() => {
+// container.children[index].textContent = item.value || item.reason;
+// }, index * 1000)   //  або щоб перший смайлік з'являвся неОДРАЗУ а через 1 сек :  "(index + 1) * 1000"
+
+// })
+// })
+// }
+
+
+//...................
+
+
+// (02:29:10)  Але смайлики при повторному натискані на кнопку "Start game" НЕ зникають і нова партія смайликів пишеться поверху старих.
+// Треба зробити, щоб при повторному натискані на кнопку "Start game" вікна спочатку очищались, а потім заново заповнювались смайликами. Тому спочатку записуємо порожній рядок (container.children[index].textContent = "") :
+
 const startBtn = document.querySelector(".start-btn");
 const result = document.querySelector(".result");
 const container = document.querySelector(".container");
@@ -353,25 +400,20 @@ if(random > 0.5) {
 Promise.allSettled(promises)
 .then(data => {
 
-// data.forEach((item, index) => {
-// setTimeout(() => {
-// container.children[index].textContent = item.value || item.reason;
-// }, 1000)  //  в нас всі три смайлики з'являються через 1 сек, але ОДНОЧАСНО
-
-// Зробимо затримку за індексом "index * 1000" :
 
 data.forEach((item, index) => {
+
+container.children[index].textContent = "";
+
 setTimeout(() => {
 container.children[index].textContent = item.value || item.reason;
-}, index * 1000)   //  або щоб перший смайлік з'являвся неОДРАЗУ а через 1 сек :  "(index + 1) * 1000"
+}, (index + 1) * 1000)
 
 })
 })
 }
 
+//...................
 
 
-
-
-
-// (02:29:10)
+// (02:30:40)
