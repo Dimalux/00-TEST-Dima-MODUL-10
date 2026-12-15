@@ -424,6 +424,101 @@
 
 // ВАРІАНТ МЕНТОРА :
 
+// const startBtn = document.querySelector(".start-btn");
+// const result = document.querySelector(".result");
+// const container = document.querySelector(".container");
+
+// startBtn.addEventListener("click", handleClick);
+
+// function handleClick() {
+
+
+// // ВАРІАНТ МЕНТОРА  (ОЧИЩЕННЯ результату при повторному натискані на кнопку "Start game") :
+// // ...............
+//   result.innerHTML = "";
+// // ...............
+
+// const promises = [...container.children].map(() => {
+
+// return new Promise((resolve, reject) => {
+// const random = Math.random();
+
+// if(random > 0.5) {
+//       resolve(`🤩`);
+//     } else {
+//       reject(`🥺`);
+// }
+// })
+// })
+
+// Promise.allSettled(promises)
+// .then(data => {
+
+// data.forEach((item, index) => {
+
+// container.children[index].textContent = "";
+
+// // ВАРІАНТ МЕНТОРА :
+// //................
+// const isWinner =
+//                  data.every((item) => item.status  === 'fulfilled') ||
+//                  data.every(item => item.status  === 'rejected');
+// //................
+
+
+// setTimeout(() => {
+// container.children[index].textContent = item.value || item.reason;
+
+// // ВАРІАНТ МЕНТОРА  (вивід результату після останнього смайлику) :
+// // ...............
+// if(index === data.length - 1) {
+//   result.textContent = isWinner ? "Winner" : "Loser";
+// }
+// //................
+
+// }, 1000 * (index + 1))
+// })
+
+
+// // // МІЙ ВАРІАНТ :
+// // //................
+
+// // const res = data.every(element => element.status  === 'fulfilled') || data.every(element => element.status  === 'rejected');
+// // console.log(res);
+
+// // setTimeout(() =>{
+// //   if(res) {
+// //     result.textContent = "Winner";
+// //   } else {result.textContent = "Loser";}
+// // }, 3500)
+
+// // result.textContent = "";
+
+// // //...............
+
+// })
+// }
+
+
+//...................
+
+
+// 7) (02:37:35)  Далі ВИКОНУЄМО ЗАВДАННЯ - якщо натискати на кнопку "Start game" багато разів підряд, то віконця і статус на сторінці починають хаотично змінюватись. Треба після першого натискання зробити кнопку "Start game" НЕ АКТИВНОЮ :
+
+// startBtn.disabled = true;
+
+// а після завершення гри, тобто після рядка :
+
+// if(index === data.length - 1) {
+//   result.textContent = isWinner ? "Winner" : "Loser";
+// }
+
+// знову зробимо кнопку "Start game" АКТИВНОЮ :
+
+// startBtn.disabled = false;
+
+
+
 const startBtn = document.querySelector(".start-btn");
 const result = document.querySelector(".result");
 const container = document.querySelector(".container");
@@ -432,10 +527,9 @@ startBtn.addEventListener("click", handleClick);
 
 function handleClick() {
 
-
-// ВАРІАНТ МЕНТОРА  (ОЧИЩЕННЯ результату при повторному натискані на кнопку "Start game") :
-// ...............
   result.innerHTML = "";
+// ...............
+startBtn.disabled = true;     //   робимо кнопку "Start game" НЕ АКТИВНОЮ
 // ...............
 
 const promises = [...container.children].map(() => {
@@ -446,7 +540,7 @@ const random = Math.random();
 if(random > 0.5) {
       resolve(`🤩`);
     } else {
-      reject(`🥺`);
+      reject(`😋`);
 }
 })
 })
@@ -458,50 +552,23 @@ data.forEach((item, index) => {
 
 container.children[index].textContent = "";
 
-// ВАРІАНТ МЕНТОРА :
-//................
 const isWinner =
                  data.every((item) => item.status  === 'fulfilled') ||
                  data.every(item => item.status  === 'rejected');
-//................
-
 
 setTimeout(() => {
 container.children[index].textContent = item.value || item.reason;
 
-// ВАРІАНТ МЕНТОРА  (вивід результату після останнього смайлику) :
-// ...............
 if(index === data.length - 1) {
   result.textContent = isWinner ? "Winner" : "Loser";
+// ...............
+startBtn.disabled = false;    //    знову робимо кнопку "Start game" АКТИВНОЮ
+// ...............
+
 }
-//................
 
 }, 1000 * (index + 1))
 })
 
-
-// // МІЙ ВАРІАНТ :
-// //................
-
-// const res = data.every(element => element.status  === 'fulfilled') || data.every(element => element.status  === 'rejected');
-// console.log(res);
-
-// setTimeout(() =>{
-//   if(res) {
-//     result.textContent = "Winner";
-//   } else {result.textContent = "Loser";}
-// }, 3500)
-
-// result.textContent = "";
-
-// //...............
-
 })
 }
-
-
-//...................
-
-
-// 7) (02:37:35)  Далі ВИКОНУЄМО ЗАВДАННЯ -
-

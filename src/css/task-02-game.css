@@ -48,6 +48,26 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
+
+/* Стилі для неактивної кнопки "Start game" */
+.start-btn:disabled {
+  background-color: #b0b5ff; /* блідий фіолетовий (можна змінити) */
+  color: #f0f0f0;            /* блідий текст */
+  cursor: not-allowed;       /* курсор "заборонено" */
+  opacity: 0.6;              /* додаткова прозорість */
+  box-shadow: none;          /* прибираємо тінь */
+  transform: none;           /* прибираємо зсув */
+  pointer-events: none;      /* блокуємо будь-які кліки/ховери */
+}
+
+/* Щоб при наведенні на неактивну кнопку не спрацьовував hover */
+.start-btn:disabled:hover {
+  background-color: #b0b5ff;
+  transform: none;
+  box-shadow: none;
+}
+
+
 /* Контейнер для віконець (слотів) */
 .container {
   display: flex;
