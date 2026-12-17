@@ -42,7 +42,7 @@
 // На що буде звертати увагу ментор при перевірці:
 
 //     Підключена бібліотека iziToast.
-//     При обранні стану в радіокнопках і натисканні на кнопку Create notification з’являється повідомлення, відповідного до обраного стану стилю, із затримкою в кількість мілісекунд, переданих в інпут.
+//     При обранні стану в радіокнопках і натисканні на кнопку Create notification з' являється повідомлення, відповідного до обраного стану стилю, із затримкою в кількість мілісекунд, переданих в інпут.
 //     Повідомлення, що виводиться, містить тип обраного стейту і кількість мілісекунд згідно з шаблоном в умові.
 
 // ...............
@@ -55,4 +55,26 @@ form.addEventListener("submit", handleSubmit);
 
 function handleSubmit(event) {
   event.preventDefault()
+
+
+  const { delay, state } = event.target.elements;
+  console.log(event.target.elements);
+
+
+  const delayValue = +delay.value;
+  const stateValue = state.value;
+
+  setTimeout(() => {
+    new Promise((resolve, reject) => {
+      if(stateValue === "fulfilled") {
+        resolve("fulfilled");
+      } else {
+        reject("rejected");
+      }
+    })
+    .then(data => console.log(data))
+    .catch(error => console.log(error))
+
+  }, delayValue)
+
 }
