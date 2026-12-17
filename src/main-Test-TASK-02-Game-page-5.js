@@ -607,4 +607,14 @@ startBtn.disabled = false;    //   коли відобразили резуль�
 
 // ...............
 
-// (02:46:00)  ЗАДАЧКА з ДОМАШКИ
+// (02:46:00)  ЗАДАЧКА з ДОМАШКИ (10. Модуль 10. Асинхронний JavaScript і проміси / Домашнє завдання / Завдання 2 - Генератор промісів)
+
+
+
+const form = document.querySelector(".form");
+
+form.addEventListener("submit", handleSubmit);
+
+function handleSubmit(event) {
+  event.preventDefault()
+}
