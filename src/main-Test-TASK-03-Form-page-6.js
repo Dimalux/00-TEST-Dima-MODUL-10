@@ -55,6 +55,7 @@ form.addEventListener("submit", handleSubmit);
 
 function handleSubmit(event) {
   event.preventDefault()
+console.log(event);
 
 
   const { delay, state } = event.target.elements;
@@ -86,7 +87,7 @@ function handleSubmit(event) {
 // //....................
 
 // ПАРАМЕТР (parameter)
-// Це змінна в оголошенні функції — "місце", куди потрапляє значення.
+// Це ЗМІННА в оголошенні функції — "МІСЦЕ", куди потрапляє значення.
 
 // function greet(name) {   // name — це параметр
 //   console.log(name);
@@ -108,3 +109,5 @@ function handleSubmit(event) {
 // Аргумент — це те, що ви фізично кладете в цю коробку, коли викликаєте функцію.
 
 // //....................
+
+// ПАРАМЕТР event видно в коді, а АРГУМЕНТ (об'єкт події) формується й передається браузером "за лаштунками". Це і є суть callback-механізму: ви оголошуєте "приймач", а хтось інший наповнює його значенням у потрібний момент.
