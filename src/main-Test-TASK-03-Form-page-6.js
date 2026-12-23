@@ -47,6 +47,9 @@
 
 // ...............
 
+ // На згадку  -  7. Mодуль 7. DOM. Події / Події елементів форм.
+
+//               (див рядок 1285 - 00-TEST-Dima-git / modul-7.js)
 
 
 const form = document.querySelector(".form");
